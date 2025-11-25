@@ -4,9 +4,16 @@ scenario: multi-task-processing
 spec:
   template:
     - role: "system"
-      content: "{{ ?instruction }}"
+      content: |
+        Classify the sentiment of the given text.
+        Respond in the following format:
+        Sentiment: {{ classification_output }}
     - role: "user"
-      content: "Take {{ ?user_input }} from here"
+      content: "Text: {{ ?input_text }}"
+  additionalFields:
+    isDev: true
+    validations:
+      required: true
   defaults:
     instruction: "default instruction"
     user_input: "default user input"
@@ -18,4 +25,5 @@ spec:
       - name: "gpt-4"
         versions: "gpt-4-vision"
       - name: "gpt-4o"
+
         versions: "*"
